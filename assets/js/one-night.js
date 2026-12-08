@@ -35,26 +35,41 @@
     var bigLabel = big.querySelector('.fp-l');
     var bar = hero.querySelector('.film-progress i');
     var tog = ui.querySelector('.f-toggle'), snd = ui.querySelector('.f-sound'),
-        rep = ui.querySelector('.f-replay'), full = ui.querySelector('.f-full');
+        full = ui.querySelector('.f-full');
     var playLabel = bigLabel.textContent, againLabel = big.dataset.again || playLabel;
-    /* subtitles: drawn by the page in the film's own type (the native rendering stays as the no-JS fallback) */
-    var cc = ui.querySelector('.f-cc'), ccBox = hero.querySelector('.film-cc'), CCKEY = 'dm-cc';
-    var lang = (doc.lang || 'en').slice(0, 2), track = null;
-    [].forEach.call(v.textTracks || [], function (tt) { if (!track && tt.language === lang) track = tt; });
-    function ccOn() { try { return localStorage.getItem(CCKEY) !== '0'; } catch (e) { return true; } }
-    function drawCue() {
-      if (!track || !ccOn()) { ccBox.textContent = ''; return; }
-      var cues = track.activeCues, t = [];
-      for (var i = 0; cues && i < cues.length; i++) t.push(cues[i].text);
-      ccBox.textContent = t.join(' ');
+    /* subtitles: ONE native track at a time (no page-drawn copy): page language by default, then the other, then off */
+    var cc = ui.querySelector('.f-cc'), CCKEY = 'dm-cc2';
+    var tracks = [].slice.call(v.textTracks || []);
+    var pageLang = (doc.lang || 'en').slice(0, 2);
+    var order = [pageLang, pageLang === 'en' ? 'tr' : 'en', 'off'];
+    function ccChoice() { try { var c = localStorage.getItem(CCKEY); return order.indexOf(c) >= 0 ? c : pageLang; } catch (e) { return pageLang; } }
+    var wideLayout = window.matchMedia('(min-width: 701px) and (orientation: landscape), (min-width: 1024px)');
+    function placeCues(tt) {                       // keep the words in the left half on wide screens (the title sits right)
+      if (!tt || !tt.cues) return;
+      var side = wideLayout.matches && document.fullscreenElement !== stage;
+      for (var i = 0; i < tt.cues.length; i++) {
+        var q = tt.cues[i];
+        try { q.snapToLines = true; q.line = 'auto'; q.align = 'center'; if (side) { q.position = 28; q.size = 50; } else { q.position = 'auto'; q.size = 100; } } catch (e) {}
+      }
     }
-    [].forEach.call(v.textTracks || [], function (tt) { tt.mode = (tt === track) ? 'hidden' : 'disabled'; });
-    if (track) track.addEventListener('cuechange', drawCue);
-    function syncCc() { cc.setAttribute('aria-pressed', ccOn() ? 'true' : 'false'); drawCue(); }
-    cc.addEventListener('click', function () { try { localStorage.setItem(CCKEY, ccOn() ? '0' : '1'); } catch (e) {} syncCc(); });
-    v.addEventListener('webkitbeginfullscreen', function () { if (track && ccOn()) track.mode = 'showing'; });
-    v.addEventListener('webkitendfullscreen', function () { if (track) track.mode = 'hidden'; });
-    syncCc();
+    function applyCc() {
+      var c = ccChoice();
+      tracks.forEach(function (tt) { tt.mode = (tt.language === c) ? 'showing' : 'disabled'; if (tt.language === c) placeCues(tt); });
+      var full = cc.dataset.lBase + ': ' + (c === 'off' ? cc.dataset.lOff : cc.dataset['l' + c.charAt(0).toUpperCase() + c.slice(1)]);
+      cc.textContent = cc.dataset.lBase + ' · ' + (c === 'off' ? cc.dataset.lOff : c.toUpperCase());   // compact on screen
+      cc.setAttribute('aria-label', full);                                                              // full name for screen readers
+      cc.setAttribute('aria-pressed', c === 'off' ? 'false' : 'true');
+    }
+    cc.addEventListener('click', function () {
+      var next = order[(order.indexOf(ccChoice()) + 1) % order.length];
+      try { localStorage.setItem(CCKEY, next); } catch (e) {}
+      applyCc();
+    });
+    tracks.forEach(function (tt) { tt.addEventListener('cuechange', function () { if (tt.mode === 'showing') placeCues(tt); }); });
+    [].forEach.call(v.querySelectorAll('track'), function (el) { el.addEventListener('load', applyCc); });
+    wideLayout.addEventListener && wideLayout.addEventListener('change', applyCc);
+    document.addEventListener('fullscreenchange', applyCc);
+    applyCc();
     var loaded = false, userPaused = false, autoPaused = false;
 
     v.removeAttribute('controls');
@@ -103,7 +118,6 @@
       hero.classList.toggle('is-watching', !v.muted);
       if (!v.muted && (v.paused || v.ended)) { userPaused = false; if (v.ended) v.currentTime = 0; play(); }
     });
-    rep.addEventListener('click', function () { userPaused = false; load(); v.currentTime = 0; play(); });
     full.addEventListener('click', function () {
       load();
       if (stage.requestFullscreen) {

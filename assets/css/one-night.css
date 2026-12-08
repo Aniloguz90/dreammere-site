@@ -501,3 +501,34 @@ body.doc-page{background:var(--night)}
   .film-cc{left:50%;transform:translateX(-50%);bottom:10px;max-width:92%;text-align:center;font-size:clamp(.92rem,3.6vw,1.15rem)}
 }
 .film-ui .f-cc[aria-pressed="true"]{border-color:rgba(227,197,139,.7)}
+
+/* ---------- 2026-12-08 PO: minimal hero. The film dominates: one headline, the App Store badge, essential controls ---------- */
+.film-shade{background:linear-gradient(90deg,rgba(3,4,9,0) 54%,rgba(3,4,9,.56) 76%,rgba(3,4,9,.74)),linear-gradient(rgba(3,4,9,0) 70%,rgba(3,4,9,.42))}
+.film.is-watching .film-shade{background:linear-gradient(90deg,rgba(3,4,9,0) 54%,rgba(3,4,9,.56) 76%,rgba(3,4,9,.74)),linear-gradient(rgba(3,4,9,0) 70%,rgba(3,4,9,.42))}
+.film.is-watching .film-shade::after{opacity:0}
+.hero--film .hero-copy{width:min(30rem,40%);padding:0 var(--m) clamp(2.6rem,7.5vh,5rem) 0}
+.hero--film .hero-copy .title{margin:0 0 1.5rem;font-size:clamp(2.4rem,3.9vw,4rem)}
+.hero--film .hero-copy .badge{display:inline-block}
+@media (max-width:700px),(max-width:1023px) and (orientation:portrait){
+  .hero--film .hero-copy{width:auto;padding:1.8rem var(--m) 2.4rem}
+  .hero--film .hero-copy .title{font-size:clamp(2.1rem,9vw,3rem);margin-bottom:1.3rem}
+}
+/* one native subtitle track, in the film's type where the browser allows it */
+.film-video::cue{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.3em;color:#f6eede;background:rgba(3,4,9,.5);line-height:1.3}
+.film-ui .f-cc[aria-pressed="false"]{color:var(--muted)}
+/* subtitle size: browsers scale cues to the video height; keep them calm on large screens and legible on phones */
+.film-video::cue{font-size:.8em}
+@media (max-width:700px),(max-width:1023px) and (orientation:portrait){
+  .film-video::cue{font-size:1.25em}
+  .film-ui{gap:6px}
+  .film-ui button{padding:0 10px;font-size:.62rem;letter-spacing:.1em}
+}
+/* desktop: headline, download and the four film controls share one quiet column at bottom right; subtitles keep the bottom left */
+@media (min-width:701px) and (orientation:landscape),(min-width:1024px){
+  .film-ui{left:auto;right:var(--m);bottom:clamp(1.2rem,3vh,2rem);justify-content:flex-end}
+  .hero--film .hero-copy{padding-bottom:calc(clamp(1.2rem,3vh,2rem) + 44px + clamp(1.4rem,3.2vh,2.2rem))}
+}
+/* the headline column must never cover the film controls: clicks pass through it except on the download link */
+.hero--film .hero-copy{pointer-events:none}
+.hero--film .hero-copy a{pointer-events:auto}
+.film-ui{z-index:5}
