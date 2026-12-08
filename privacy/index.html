@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dreammere Privacy Policy</title>
+<meta name="description" content="How Dreammere handles your data: your dream journal stays on your device, AI readings only with your permission, no account, no ads, no tracking.">
+<link rel="canonical" href="https://dreammere.lingoshop.app/privacy/">
+<link rel="alternate" hreflang="en" href="https://dreammere.lingoshop.app/privacy/">
+<link rel="alternate" hreflang="tr" href="https://dreammere.lingoshop.app/tr/gizlilik/">
+<meta name="apple-itunes-app" content="app-id=6834748627">
+<meta name="theme-color" content="#06081a">
+<link rel="icon" href="../assets/img/icon-192.png">
+<link rel="stylesheet" href="../assets/site.css">
+<meta name="google-site-verification" content="_nwj2UAnKpV-U9DS7vQ6nZRS9Z0CeRnwEwkcUZQ5hwM">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><img src="../assets/img/icon-192.png" alt="" width="32" height="32">Dreammere</a>
+  <nav class="nav"><a class="hide-s" href="../#cards">Cosmic Cards</a><a class="hide-s" href="../#atlas">Dream Atlas</a><a class="lang" href="../tr/gizlilik/" hreflang="tr" lang="tr">TR</a></nav>
+</div></header>
+<main class="legal">
+<p class="tabs"><a href="../privacy/" aria-current=page>Privacy Policy</a><a href="../support/">Support</a></p>
+<!-- Content below is the policy body rendered from Docs/release/privacy-policy.en.md (effective 4 December 2026) with scripts/build-legal-pages.py render(), 2026-12-04, as for the 2026-12-01 copy of the official page; only the page chrome around it is the site's. Dreammere rebrand (prepared 2026-12-07, pending owner approval of the legal text): only the party name was changed (with the "formerly Lunerya" bridge) and a dated name-change note was added; Docs/release/privacy-policy.en.md needs the same change. -->
+<h1>Dreammere Privacy Policy</h1>
+<p class="note"><strong>Effective 8 December 2026:</strong> the app was renamed from Lunerya to Dreammere. Nothing else in this policy changed.</p>
+<p><strong>Effective date:</strong> 4 December 2026 <strong>Data controller:</strong> see §10. "Dreammere" (formerly Lunerya), "we" and "us" refer to the developer and operator of Dreammere. <strong>Contact:</strong> <a href="mailto:support@lingoshop.app">support@lingoshop.app</a></p>
+<p>Dreammere is a dream journal with optional AI dream readings. This policy explains what data the app and our server process, why, for how long, and your rights.</p>
+<h2>1. Summary</h2>
+<ul><li><strong>Dreammere keeps your dream journal on your device.</strong> Dreammere doesn't upload, sync or back up your journal to its server or to any cloud storage of its own. Only what you send for a reading reaches our server (§2.1), and our server doesn't store your dream text.
+</li><li><strong>Apple device backups:</strong> if you use iCloud Backup or back up your iPhone to a computer, that backup, made by Apple's software, may include Dreammere's app data, including your journal, depending on your backup settings. These backups are created and stored by Apple (iCloud) or on your computer, under your own settings. Dreammere can't access them. You can exclude Dreammere from iCloud Backup in your iPhone's iCloud backup settings.
+</li><li><strong>AI readings are optional.</strong> Only when you ask for one, and only after you give permission, the dream text and the mood you chose are sent through our server to our AI provider (OpenAI) to create the reading.
+</li><li>We <strong>don't ask for your name, email address or phone number</strong>, and you don't need an account.
+</li><li>There are <strong>no ads, no tracking and no analytics</strong>.
+</li><li>Purchases are handled by <strong>Apple</strong>. We receive Apple-signed purchase records, never your payment details.
+</li></ul>
+<h2>2. What we process and why</h2>
+<h3>2.1 Dream text and mood (only when you request an AI reading)</h3>
+<ul><li><strong>What:</strong>
+<ul><li>the text of the dream you submit for a reading, the mood you selected, and the reading language;
+</li><li>the catalogue names of symbols that recur in your journal (for example "water" or "house"). Our server passes on to OpenAI only those that also appear in this dream, as a note that they recur.
+</li><li>With each request our server also receives technical data it needs to run the service. That's a random request identifier and time, the version of the permission you gave, an App Attest check (§2.2), and Apple-signed purchase records if you bought something (§2.3). None of this is sent to OpenAI.
+</li></ul>
+</li><li><strong>Why:</strong> to screen the text for safety and to create your reading.
+</li><li><strong>How:</strong>
+<ul><li>The data goes to our server (Amazon Web Services, Stockholm, Sweden), then to OpenAI. OpenAI processes it to run an automated safety check and to write the reading.
+</li><li>We don't forward your name, email address, device identifiers, account identifiers or purchase data to OpenAI. OpenAI receives only what's needed to write the reading. Your dream text is sent as you wrote it, so any names or other personal details you include in it are sent too.
+</li><li>Our server <strong>does not store your dream text.</strong> It keeps only a one-way fingerprint of the request, plus the generated reading for <strong>up to 10 minutes</strong>, so that a request interrupted by a bad connection isn't charged twice. That temporary record is tagged with the pseudonymous identifier of your app installation, or of your subscription.
+</li></ul>
+</li><li><strong>Legal basis:</strong> your <strong>explicit consent</strong>, given in the app before your first reading. Dreams can reveal sensitive information, such as health. You can withdraw consent at any time in Settings → Allow AI readings. The journal keeps working without it.
+</li></ul>
+<h3>2.2 Device identifier for security (App Attest)</h3>
+<ul><li><strong>What:</strong> when the app first contacts our server, your device creates a key pair for this app installation using Apple's App Attest service. We store the <strong>public key and its key identifier</strong>, a usage counter, and the date of registration.
+</li><li><strong>Why:</strong> to confirm that requests come from the genuine Dreammere app on a real device. We use the pseudonymous installation identifier to apply limits: daily request limits, and the 5 free readings per installation.
+</li><li><strong>Legal basis:</strong> our legitimate interest in preventing fraud and abuse, and providing the service you request.
+</li></ul>
+<h3>2.3 Purchase history</h3>
+<ul><li><strong>What:</strong> Apple-signed records of your purchases in Dreammere: the Basic subscription and "5 More Readings". This includes product, transaction identifiers, dates, renewal and refund status, and Apple's identifier of your App Store account's download of the app (used to restore purchased readings without an account).
+</li><li><strong>Why:</strong>
+<ul><li>to verify purchases with Apple;
+</li><li>to give you your Basic readings (30 per billing period) and purchased readings;
+</li><li>to restore them on reinstall or on a new device;
+</li><li>to process refunds.
+</li></ul>
+</li><li><strong>How:</strong>
+<ul><li>We check each record with Apple's App Store Server API.
+</li><li>We store purchase and credit records under <strong>pseudonyms</strong> (one-way keyed hashes of Apple's identifiers), plus counts of readings used.
+</li><li>We never receive your Apple ID, name, email or payment details.
+</li></ul>
+</li><li><strong>Notifications from Apple:</strong> Apple's App Store Server Notifications tell our server about renewals, expirations and refunds of these purchases. We keep each notification's identifier for 30 days so that it is applied only once.
+</li><li><strong>Legal basis:</strong> performance of the contract with you (providing what you bought).
+</li></ul>
+<h3>2.4 Server logs</h3>
+<p>Technical logs contain no dream text, readings or names. They hold only event names, status codes, timings, token counts, costs and pseudonymous identifiers. They are kept <strong>14 days</strong>.</p>
+<h3>2.5 Photos</h3>
+<p>If you tap "Save to Photos", the app adds the share card you created to your photo library. It never reads your photos.</p>
+<h3>2.6 Support email</h3>
+<p>If you write to us, we receive what you send from your own email app (your address and message). We use it only to answer you, and delete it once your request is resolved, unless the law requires us to keep it longer.</p>
+<h3>2.7 Service availability (country lookup)</h3>
+<ul><li><strong>Why:</strong> our AI provider may only be used in certain countries and territories. So before a reading is created, our server checks the country of the connection's IP address, and the App Store region your app reports.
+</li><li><strong>How:</strong>
+<ul><li>The IP address is used only in memory, during that request, to look up a country in a database bundled with our server (<strong>IP Geolocation by DB-IP</strong>, <a href="https://db-ip.com">https://db-ip.com</a>, CC BY 4.0). Nothing is sent to another service.
+</li><li><strong>Data source and licence:</strong> to determine the approximate country of an IP address, we use DB-IP's "IP to Country Lite" data. The data has been converted so that it contains only country codes. Source: <a href="https://db-ip.com">DB-IP</a>. Licence: <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. The licence's disclaimer of warranties applies to this data.
+</li><li>We don't store or log the IP address or the country, and we build no location history.
+</li><li>Where readings aren't available, nothing is counted or charged, your journal keeps working, and your subscription and purchased readings stay recorded.
+</li></ul>
+</li><li><strong>Limits:</strong> IP-based location is approximate and can't detect VPNs or proxies.
+</li><li><strong>Legal basis:</strong> our legitimate interest, and our contractual obligation to our AI provider, in offering readings only where they may lawfully be provided.
+</li></ul>
+<h3>2.8 Cosmic Cards</h3>
+<ul><li><strong>What:</strong> which Cosmic Cards you have revealed and when (card number, time, and whether it was one of your 5 free cards). We store this under a <strong>pseudonym</strong> (a one-way keyed hash of Apple's identifier of your App Store account's download of the app), never with your name, Apple ID or email.
+</li><li><strong>Why:</strong> to keep your collection when you reinstall the app or use another device, and to apply the 5 free cards and the 24 hours between cards.
+</li><li><strong>How:</strong> revealing a card involves no AI, and nothing is sent to OpenAI. Your dream journal is never linked to your collection.
+</li><li><strong>Copy on your device (app version 1.0.4 and later):</strong> so the Cards tab can show your collection straight away, the app keeps a copy of it on your iPhone. The copy contains the numbers of the cards you have revealed and when you revealed them, how many cards you have, your title, the last card status our server reported (available, waiting 24 hours, subscription needed, or season complete), the time our server said your next card becomes available, when you last opened the Cards tab, and when the copy was last saved. It is labelled with a one-way hash of your App Store account's identifier for this app, never the identifier itself. It doesn't contain your Apple ID, your purchase records, your journal or how many free cards you have left.
+<ul><li><strong>When it is shown:</strong> only after your iPhone has verified, through the App Store, that the app belongs to the same App Store account. It is never shown to a different App Store account: the app deletes it the next time it looks up the collection for that other account. If no account can be verified, the copy isn't shown; if our server doesn't accept the account, the copy is taken off the screen.
+</li><li><strong>When it is replaced:</strong> only when our server confirms your collection. The copy never decides whether you can reveal a card; our server always does.
+</li><li><strong>Not sent to us:</strong> the app never sends this copy to our server or to anyone else.
+</li><li><strong>Deleting it:</strong> deleting the app deletes the copy from your iPhone. "Delete All My Dreams" doesn't delete it, because it isn't part of your journal. A copy may remain in iCloud or computer backups of your iPhone made before you deleted the app; those backups are kept and deleted according to your backup settings and Apple's services, and Dreammere can't access or delete them (see §1).
+</li></ul>
+</li><li><strong>Legal basis:</strong> performance of the contract with you (providing the feature you use).
+</li></ul>
+<h2>3. Who receives data</h2>
+<ul><li><strong>OpenAI</strong> (OpenAI, L.L.C., USA) processes the dream text and mood as our AI service provider.
+<ul><li>It receives them through its API with storage turned off, and doesn't use API data to train its models.
+</li><li>Under its own policy, OpenAI keeps abuse-monitoring logs for up to 30 days, unless the law requires longer.
+</li><li>The data is processed in the United States.
+</li><li>OpenAI processes this data for us under its Services Agreement for API customers, which incorporates OpenAI's Data Processing Addendum (<a href="https://openai.com/policies/data-processing-addendum/">https://openai.com/policies/data-processing-addendum/</a>). Transfers to the United States rely on the transfer safeguards set out in that addendum. You can ask us for details.
+</li></ul>
+</li><li><strong>Amazon Web Services</strong> (EU region Stockholm, Sweden) hosts our server and database under the AWS Data Processing Addendum. Your data stays in that region.
+</li><li><strong>Apple</strong> processes purchases and provides App Attest and purchase verification, under Apple's privacy policy.
+</li></ul>
+<p>We don't sell or rent personal data, and we don't share it for advertising.</p>
+<h2>4. How long we keep data</h2>
+<table><thead><tr><th>Data</th><th>Retention</th></tr></thead><tbody>
+<tr><td>Dream journal</td><td>On your device until you delete it (Settings → Delete All My Dreams, or delete the app). Any copies in your own iCloud or computer backups are kept and deleted according to your backup settings and Apple's services; Dreammere can't access or delete them</td></tr>
+<tr><td>Dream text sent for a reading</td><td>Not stored by our server. OpenAI: see §3</td></tr>
+<tr><td>Generated reading on our server</td><td>Up to 10 minutes (retry protection)</td></tr>
+<tr><td>Daily request and purchase-check counters</td><td>2 days</td></tr>
+<tr><td>Subscription status received from Apple</td><td>Up to 10 minutes (cached)</td></tr>
+<tr><td>Identifier of a purchase notification from Apple</td><td>30 days</td></tr>
+<tr><td>Basic allowance per billing period</td><td>70 days after the period</td></tr>
+<tr><td>Link between a subscription or purchase identity and an installation</td><td>30 days after last use</td></tr>
+<tr><td>Installation key and the lifetime free-reading counter</td><td>No automatic expiry: needed so the 5 free readings stay limited per installation</td></tr>
+<tr><td>Purchased-credit and purchase records</td><td>No automatic expiry: purchased readings never expire, and records are needed for restores and refunds</td></tr>
+<tr><td>Cosmic Cards collection</td><td>No automatic expiry: kept so your collection is never lost, also after a subscription ends</td></tr>
+<tr><td>Cosmic Cards copy on your device (app version 1.0.4 and later)</td><td>On your iPhone until our server next confirms your collection (the copy is then replaced), the app looks up the collection for a different App Store account (the copy is then deleted), or you delete the app. Copies in your own iCloud or computer backups are kept and deleted according to your backup settings and Apple's services; Dreammere can't access or delete them</td></tr>
+<tr><td>IP address used for the country lookup</td><td>Not stored (in memory during the request only)</td></tr>
+<tr><td>Server logs</td><td>14 days</td></tr>
+<tr><td>Database backups</td><td>Up to 35 days (point-in-time recovery)</td></tr>
+</tbody></table>
+<p>Expired records are deleted automatically by our database, normally within a few days of their expiry time.</p>
+<h2>5. Your rights</h2>
+<p>Depending on where you live (for example the EU/EEA under the GDPR, or Türkiye under KVKK), you can:</p>
+<ul><li>ask for access to, correction or deletion of your data;
+</li><li>restrict or object to processing;
+</li><li>ask for data portability;
+</li><li>withdraw consent at any time, without affecting earlier processing;
+</li><li>complain to your data protection authority (in Türkiye: the Personal Data Protection Authority, KVKK).
+</li></ul>
+<p>Write to <a href="mailto:support@lingoshop.app">support@lingoshop.app</a>. Because Dreammere has no accounts and our records are pseudonymous, we can't find your data from your name or email. To act on a request we may ask for information only your device can provide. If we can't identify your data, we'll tell you (GDPR Art. 11).</p>
+<p>You can always:</p>
+<ul><li>delete your journal in the app;
+</li><li>withdraw AI consent in Settings;
+</li><li>manage or cancel your subscription in your Apple account settings;
+</li><li>ask Apple for a refund at reportaproblem.apple.com.
+</li></ul>
+<h2>6. Safety</h2>
+<p>Every dream sent for a reading is screened automatically for signs of crisis, and in that case the app shows support information instead of a reading. No person reads your dreams. Dreammere is not a medical, psychological or emergency service.</p>
+<h2>7. Children</h2>
+<p>Dreammere is meant for people aged 16 and over, and isn't directed to children. We don't knowingly process children's data. If you think a child has sent us data, contact us and we'll delete what we can identify.</p>
+<h2>8. Security</h2>
+<ul><li><strong>In transit:</strong> all traffic is encrypted (HTTPS/TLS).
+</li><li><strong>At rest:</strong> our database is encrypted, and secrets are kept in encrypted storage.
+</li><li><strong>Access:</strong> requests must come from the genuine app (App Attest), and access to our systems is restricted.
+</li></ul>
+<h2>9. Changes</h2>
+<p>We'll update this policy when our processing changes, and show the new effective date. Significant changes will be announced in the app.</p>
+<h2>10. Data controller and contact</h2>
+<p>The data controller for Dreammere is Mehmet Anil Oguz, the developer of Dreammere. For any privacy question or request, write to <a href="mailto:support@lingoshop.app">support@lingoshop.app</a>.</p>
+</main>
+<footer><div class="wrap"><span>© 2026 Dreammere · <a href="mailto:support@lingoshop.app">support@lingoshop.app</a></span><span><a href="../">Home</a> · <a href="../dreams/falling/">Dream meanings</a> · <a href="../privacy/">Privacy</a> · <a href="../support/">Support</a> · <a href="../tr/gizlilik/" hreflang="tr">Türkçe</a></span><span class="attr"><a href="https://db-ip.com">IP Geolocation by DB-IP</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</span></div></footer>
+</body>
+</html>

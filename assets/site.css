@@ -1,0 +1,123 @@
+/* Dreammere website (formerly Lunerya) — Ink Bloom (draft v1, not deployed). Static, no JS, no third-party requests. */
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --midnight:#06081a;--indigo:#100e34;--indigo-2:#17144a;--bloom:#1448a8;--violet:#9d8cff;
+  --gold:#e3c58b;--ivory:#f6eede;--text:#e9e4f5;--muted:#b4add0;--line:rgba(227,197,139,.22);
+  --radius:22px;--max:1120px;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--midnight);color:var(--text);font:17px/1.65 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  background-image:radial-gradient(1200px 700px at 50% -10%,rgba(29,24,92,.9),transparent 70%),linear-gradient(var(--midnight),var(--indigo) 60%,var(--midnight))}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--gold);text-underline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.serif{font-family:"Cormorant",Georgia,serif}
+.kicker{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin:0 0 .8rem}
+/* brand name inside a kicker: always the title-case wordmark "Dreammere" (never DREAMMERE), same face and colour as the header wordmark */
+.kicker .wm{font-family:"Cormorant",Georgia,serif;text-transform:none;letter-spacing:.02em;font-size:1.32em;font-weight:600}
+
+/* header */
+.top{position:sticky;top:0;z-index:5;background:rgba(6,8,26,.72);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold);font-family:"Cormorant",Georgia,serif;font-size:1.55rem;font-weight:600;letter-spacing:.02em}
+.brand img{width:32px;height:32px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+.nav{display:flex;align-items:center;gap:18px;font-size:.9rem}
+.nav a{color:var(--muted);text-decoration:none}.nav a:hover{color:var(--ivory)}
+.nav .lang{border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--gold)}
+@media (max-width:640px){.nav .hide-s{display:none}}
+
+/* buttons */
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#1a1433;font-weight:650;text-decoration:none;border-radius:999px;padding:14px 24px;font-size:1rem;box-shadow:0 10px 40px -10px rgba(227,197,139,.55)}
+.cta:hover{filter:brightness(1.06)}
+.cta svg{width:20px;height:20px}
+.ghost{color:var(--ivory);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.fine{font-size:.82rem;color:var(--muted)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;text-align:center;padding:72px 0 40px}
+.hero::before{content:"";position:absolute;inset:0;background:url(img/hero-bloom.jpg) center 35%/cover no-repeat;opacity:.55;mask-image:linear-gradient(#000 55%,transparent);-webkit-mask-image:linear-gradient(#000 55%,transparent)}
+.hero>.wrap{position:relative}
+.hero h1{font-family:"Cormorant",Georgia,serif;font-weight:500;color:var(--ivory);font-size:clamp(2.6rem,7.5vw,4.9rem);line-height:1.04;margin:0 auto .5rem;max-width:14ch}
+.hero p.lead{font-size:clamp(1.05rem,2.4vw,1.25rem);color:var(--text);max-width:36rem;margin:0 auto 1.8rem}
+.hero .actions{display:flex;flex-direction:column;align-items:center;gap:12px}
+.phones{display:flex;justify-content:center;gap:18px;margin-top:44px}
+.phones img{width:min(250px,42vw);border-radius:28px;box-shadow:0 30px 80px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06)}
+.phones img:nth-child(2){transform:translateY(28px)}
+@media (max-width:520px){.phones img:nth-child(3){display:none}}
+
+/* trust strip */
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;padding:30px 0;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);font-size:.92rem;color:var(--muted)}
+.trust span::before{content:"✦ ";color:var(--gold)}
+
+/* sections */
+section{padding:84px 0}
+h2{font-family:"Cormorant",Georgia,serif;font-weight:500;color:var(--ivory);font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.1;margin:0 0 1rem}
+h3{font-size:1.15rem;color:var(--ivory);margin:0 0 .4rem}
+.feature{display:grid;gap:36px;align-items:center}
+@media (min-width:860px){.feature{grid-template-columns:1fr 1fr}.feature.flip .shot{order:-1}}
+.feature .shot img{width:min(320px,80vw);margin:0 auto;border-radius:30px;box-shadow:0 30px 70px -25px rgba(0,0,0,.85)}
+.feature ul{padding:0;list-style:none;margin:1.2rem 0 0}
+.feature li{padding:.45rem 0 .45rem 1.6rem;position:relative}
+.feature li::before{content:"";position:absolute;left:0;top:.95rem;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.panel{background:linear-gradient(160deg,rgba(23,20,74,.85),rgba(16,14,52,.6));border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.grid3{display:grid;gap:16px}
+@media (min-width:760px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.cards-hero{text-align:center}
+.cards-hero .stat{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin:24px 0}
+.cards-hero .stat b{display:block;font-family:"Cormorant",Georgia,serif;font-size:2.6rem;color:var(--gold);font-weight:600;line-height:1}
+.gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 20px 24px;margin:0 -20px}
+.gallery img{flex:0 0 auto;width:220px;border-radius:24px;scroll-snap-align:center}
+.plans{display:grid;gap:16px}
+@media (min-width:760px){.plans{grid-template-columns:repeat(3,1fr)}}
+.plans .panel h3{font-family:"Cormorant",Georgia,serif;font-size:1.6rem;font-weight:600;color:var(--gold)}
+details{border-bottom:1px solid rgba(255,255,255,.08);padding:16px 0}
+summary{cursor:pointer;color:var(--ivory);font-weight:600;list-style:none}
+summary::after{content:"+";float:right;color:var(--gold)}
+details[open] summary::after{content:"–"}
+.final{text-align:center}
+footer{border-top:1px solid rgba(255,255,255,.06);padding:36px 0 48px;font-size:.88rem;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 26px;justify-content:space-between}
+footer a{color:var(--muted)}
+
+/* article */
+.article{max-width:720px;margin:0 auto;padding:56px 20px 40px}
+.article h1{font-family:"Cormorant",Georgia,serif;font-weight:500;color:var(--ivory);font-size:clamp(2.3rem,6vw,3.4rem);line-height:1.08;margin:.2rem 0 1rem}
+.article h2{font-size:clamp(1.6rem,4vw,2.1rem);margin-top:2.6rem}
+.article .meta{color:var(--muted);font-size:.88rem}
+.article blockquote{margin:1.6rem 0;padding:18px 22px;border-left:3px solid var(--gold);background:rgba(23,20,74,.6);border-radius:0 16px 16px 0;color:var(--ivory)}
+.article .inline-cta{display:grid;gap:14px;align-items:center;margin:2.4rem 0}
+@media (min-width:600px){.article .inline-cta{grid-template-columns:140px 1fr}}
+.article .inline-cta img{width:140px;border-radius:20px}
+.crumbs{font-size:.85rem;color:var(--muted)}.crumbs a{color:var(--muted)}
+.note{font-size:.88rem;color:var(--muted);border-top:1px solid rgba(255,255,255,.08);padding-top:16px;margin-top:2.4rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* legal pages (content copied verbatim from the official pages) */
+.legal{max-width:780px;margin:0 auto;padding:48px 20px 40px}
+.legal h1{font-family:"Cormorant",Georgia,serif;font-weight:500;color:var(--ivory);font-size:clamp(2.2rem,6vw,3.1rem);line-height:1.1;margin:.2rem 0 1.2rem}
+.legal h2{font-family:"Inter",sans-serif;font-size:1.25rem;font-weight:650;color:var(--ivory);margin:2.2rem 0 .6rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.08)}
+.legal h3{font-size:1.05rem;margin-top:1.4rem}
+.legal li{margin:.3rem 0}
+.legal strong{color:var(--ivory)}
+.legal table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;margin:1rem 0;font-size:.94rem}
+.legal td,.legal th{border:1px solid rgba(227,197,139,.18);padding:8px 12px;text-align:left;vertical-align:top}
+.legal th{background:rgba(23,20,74,.7);color:var(--ivory)}
+.legal code{font-size:.9em;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:5px}
+.legal .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.legal .tabs a{font-size:.85rem;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--muted);text-decoration:none}
+.legal .tabs a[aria-current]{color:var(--midnight);background:var(--gold);border-color:var(--gold)}
+footer .attr{flex-basis:100%;font-size:.8rem}
+
+/* release 2 (2026-12-03): Cosmic Cards page grid, hub/cards CTA, wide article */
+.article.wide{max-width:980px}
+.article .lead{font-size:1.08rem;color:var(--ivory)}
+.cc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;margin:1.4rem 0 2rem}
+@media (min-width:760px){.cc-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 22px}}
+.cc-grid figure{margin:0}
+.cc-grid img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 14px 40px -18px rgba(0,0,0,.8),0 0 0 1px var(--line)}
+.cc-grid figcaption{margin-top:10px;font-size:.84rem;line-height:1.45;color:var(--muted)}
+.cc-grid figcaption span{display:block;color:var(--gold);font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;margin-bottom:2px}
+.cc-grid figcaption b{display:block;color:var(--ivory);font-weight:600;font-size:.95rem;margin-bottom:4px}
+.center-cta{text-align:center;margin:2.4rem 0}
+.center-cta .badge{display:inline-block;margin:.6rem 0 .2rem}
