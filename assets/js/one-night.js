@@ -37,38 +37,44 @@
     var tog = ui.querySelector('.f-toggle'), snd = ui.querySelector('.f-sound'),
         full = ui.querySelector('.f-full');
     var playLabel = bigLabel.textContent, againLabel = big.dataset.again || playLabel;
-    /* subtitles: ONE native track at a time (no page-drawn copy): page language by default, then the other, then off */
+    /* subtitles: ONE track at a time. The browser's own rendering is kept hidden (it follows each computer's system caption
+       style, which no page can override); the page draws the chosen track's current line inside the film frame. EN, TR or off. */
     var cc = ui.querySelector('.f-cc'), CCKEY = 'dm-cc2';
+    var subs = document.createElement('p'); subs.className = 'film-subs'; subs.setAttribute('aria-hidden', 'true'); stage.appendChild(subs);
     var tracks = [].slice.call(v.textTracks || []);
     var pageLang = (doc.lang || 'en').slice(0, 2);
     var order = [pageLang, pageLang === 'en' ? 'tr' : 'en', 'off'];
+    var current = null;
     function ccChoice() { try { var c = localStorage.getItem(CCKEY); return order.indexOf(c) >= 0 ? c : pageLang; } catch (e) { return pageLang; } }
-    var wideLayout = window.matchMedia('(min-width: 701px) and (orientation: landscape), (min-width: 1024px)');
-    function placeCues(tt) {                       // keep the words in the left half on wide screens (the title sits right)
-      if (!tt || !tt.cues) return;
-      var side = wideLayout.matches && document.fullscreenElement !== stage;
-      for (var i = 0; i < tt.cues.length; i++) {
-        var q = tt.cues[i];
-        try { q.snapToLines = true; q.line = 'auto'; q.align = 'center'; if (side) { q.position = 28; q.size = 50; } else { q.position = 'auto'; q.size = 100; } } catch (e) {}
-      }
+    function draw() {
+      var q = current && current.activeCues && current.activeCues.length ? current.activeCues[current.activeCues.length - 1] : null;
+      subs.textContent = q ? q.text : '';
+      subs.classList.toggle('is-end', !!q && q.startTime >= 84);                    // end card: its own text is at the bottom
+      subs.classList.toggle('is-app', !!q && q.startTime >= 42 && q.startTime < 61); // app scenes: left of the phone
     }
     function applyCc() {
-      var c = ccChoice();
-      tracks.forEach(function (tt) { tt.mode = (tt.language === c) ? 'showing' : 'disabled'; if (tt.language === c) placeCues(tt); });
+      var c = ccChoice(); current = null;
+      tracks.forEach(function (tt) {
+        if (tt.language === c) { tt.mode = 'hidden'; current = tt; } else tt.mode = 'disabled';
+      });
       var full = cc.dataset.lBase + ': ' + (c === 'off' ? cc.dataset.lOff : cc.dataset['l' + c.charAt(0).toUpperCase() + c.slice(1)]);
-      cc.textContent = cc.dataset.lBase + ' · ' + (c === 'off' ? cc.dataset.lOff : c.toUpperCase());   // compact on screen
-      cc.setAttribute('aria-label', full);                                                              // full name for screen readers
+      cc.textContent = cc.dataset.lBase + ' · ' + (c === 'off' ? cc.dataset.lOff : c.toUpperCase());
+      cc.setAttribute('aria-label', full);
       cc.setAttribute('aria-pressed', c === 'off' ? 'false' : 'true');
+      draw();
     }
     cc.addEventListener('click', function () {
       var next = order[(order.indexOf(ccChoice()) + 1) % order.length];
       try { localStorage.setItem(CCKEY, next); } catch (e) {}
       applyCc();
     });
-    tracks.forEach(function (tt) { tt.addEventListener('cuechange', function () { if (tt.mode === 'showing') placeCues(tt); }); });
-    [].forEach.call(v.querySelectorAll('track'), function (el) { el.addEventListener('load', applyCc); });
-    wideLayout.addEventListener && wideLayout.addEventListener('change', applyCc);
-    document.addEventListener('fullscreenchange', applyCc);
+    tracks.forEach(function (tt) { tt.addEventListener('cuechange', function () { if (tt === current) draw(); }); });
+    if (v.textTracks && v.textTracks.addEventListener) v.textTracks.addEventListener('change', function () {   // never let the browser show a second copy
+      tracks.forEach(function (tt) { if (tt.mode === 'showing' && !v.webkitDisplayingFullscreen) tt.mode = (tt === current) ? 'hidden' : 'disabled'; });
+    });
+    [].forEach.call(v.querySelectorAll('track'), function (el) { el.removeAttribute('default'); el.addEventListener('load', applyCc); });
+    v.addEventListener('webkitbeginfullscreen', function () { if (current) current.mode = 'showing'; subs.textContent = ''; });   // iPhone system player
+    v.addEventListener('webkitendfullscreen', function () { applyCc(); });
     applyCc();
     var loaded = false, userPaused = false, autoPaused = false;
 
