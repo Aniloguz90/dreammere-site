@@ -3,7 +3,9 @@
  * - One Google tag only (gtag.js, G-DEV2YN80GE); Google Tag Manager is not loaded (no duplicate tracking).
  * - Advertising off: ad_storage / ad_user_data / ad_personalization denied, Google signals and ad personalisation disabled.
  * - Page addresses are reduced to path + campaign parameters (utm_*, ct, pt); no other query string, no fragment.
- * - Events: app_store_click (placement, language, campaign token) and film_start / film_progress (25/50/75) / film_complete.
+ * - Events: app_store_click (placement, language, campaign token) and film_start / film_25 / film_50 / film_75 / film_complete
+ *   (named per milestone so the Data API reads them without custom dimensions). A film that was already playing when the visitor
+ *   accepted is reported from that moment (start and milestones already reached); nothing is ever sent before consent.
  * - The choice is kept in this browser only (localStorage "dm-analytics-consent"); "Analytics settings" in the footer of
  *   every page reopens it. Withdrawing stops collection at once and deletes the _ga cookies.
  * The website never has access to anyone's dreams or journal: the app keeps them on the device. */
@@ -55,7 +57,8 @@
     var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
     document.head.appendChild(s);
   }
-  function event(name, params) { if (loaded && read() === 'granted' && window.gtag) window.gtag('event', name, params); }
+  function event(name, params) { if (loaded && read() === 'granted' && window.gtag) { window.gtag('event', name, params); return true; } return false; }
+  var afterGrant = [];
 
   function dropCookies() {
     var names = document.cookie.split(';').map(function (c) { return c.split('=')[0].trim(); }).filter(function (n) { return n === '_ga' || n.indexOf('_ga_') === 0; });
@@ -65,7 +68,7 @@
       document.cookie = n + exp + '; domain=.lingoshop.app';
     });
   }
-  function grant() { store('granted'); load(); }
+  function grant() { store('granted'); load(); afterGrant.forEach(function (f) { f(); }); }
   function deny() {
     var was = read() === 'granted'; store('denied');
     window['ga-disable-' + ID] = true;
@@ -116,14 +119,17 @@
   }, true);
   function watchFilm() {
     var v = document.querySelector('video.film-video'); if (!v) return;
-    var started = false, marks = {};
-    v.addEventListener('play', function () { if (!started) { started = true; event('film_start', { film: 'the-worlds-within-us', page_language: tr ? 'tr' : 'en' }); } });
-    v.addEventListener('timeupdate', function () {
-      if (!v.duration || !isFinite(v.duration)) return;
+    var played = false, startSent = false, marks = {}, P = { film: 'the-worlds-within-us', page_language: tr ? 'tr' : 'en' };
+    function sendStart() { if (played && !startSent) startSent = event('film_start', P); }
+    function sendMarks() {
+      if (!startSent || !v.duration || !isFinite(v.duration)) return;
       var p = v.currentTime / v.duration * 100;
-      [25, 50, 75].forEach(function (m) { if (p >= m && !marks[m]) { marks[m] = true; event('film_progress', { film: 'the-worlds-within-us', percent: m }); } });
-    });
-    v.addEventListener('ended', function () { event('film_complete', { film: 'the-worlds-within-us', page_language: tr ? 'tr' : 'en' }); });
+      [25, 50, 75].forEach(function (m) { if (p >= m && !marks[m]) marks[m] = event('film_' + m, P); });
+    }
+    v.addEventListener('play', function () { played = true; sendStart(); });
+    v.addEventListener('timeupdate', function () { if (!v.paused) played = true; sendStart(); sendMarks(); });
+    v.addEventListener('ended', function () { sendStart(); sendMarks(); event('film_complete', P); });
+    afterGrant.push(function () { if (!v.paused || v.currentTime > 0) played = true; sendStart(); sendMarks(); });
   }
 
   function start() {
